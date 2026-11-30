@@ -4,436 +4,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SARTHAK | Flowers & Books</title>
 
-<title>SARTHAK | Flowers & Books Boutique</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --green:#244b3b;
+ --dark:#163528;
+ --pink:#e9a6a9;
+ --cream:#fbf7f0;
+ --gold:#c49b61;
+ --text:#292e28;
 }
-
-html {
-    scroll-behavior: smooth;
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text)}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+nav{
+ position:sticky;top:0;z-index:99;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:18px 7%;background:#fffdf9ed;
+ backdrop-filter:blur(15px);box-shadow:0 4px 25px #172b2010
 }
-
-body {
-    font-family: 'Poppins', sans-serif;
-    background: #fffaf5;
-    color: #302a28;
+.logo{font:800 29px 'Playfair Display';letter-spacing:3px;color:var(--green)}
+.logo span{color:#d88c98}
+.navlinks{display:flex;align-items:center;gap:28px}
+.navlinks a{font-size:13px;font-weight:600;transition:.3s}
+.navlinks a:hover{color:#d88c98}
+.cartbtn,.primary{
+ border:0;background:var(--green);color:white;padding:13px 23px;
+ border-radius:30px;cursor:pointer;transition:.3s;font-weight:600
 }
+.cartbtn:hover,.primary:hover{background:#d88c98;transform:translateY(-3px)}
+.menu{display:none;background:none;border:0;font-size:25px;cursor:pointer}
 
-:root {
-    --green: #245b45;
-    --dark: #183c30;
-    --pink: #e9a6a9;
-    --cream: #fffaf5;
-    --gold: #c49a55;
+.hero{
+ min-height:680px;display:flex;align-items:center;
+ padding:80px 9%;
+ position:relative;overflow:hidden;color:white;
+ background:linear-gradient(90deg,#15392df2 0%,#15392dbb 48%,#15392d20 100%),
+ url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2000&q=90') center/cover;
 }
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 7%;
-    background: white;
-    box-shadow: 0 3px 15px #00000010;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+.hero-content{max-width:700px;position:relative;z-index:2;animation:rise 1s ease}
+.eyebrow{color:#f4c5c4;letter-spacing:5px;font-size:12px;font-weight:700}
+.hero h1{font:700 clamp(48px,7vw,88px)/1.08 'Playfair Display';margin:25px 0}
+.hero h1 span{color:#f1b7b5;font-style:italic}
+.hero p{max-width:550px;color:#f3e9df;line-height:1.9;font-size:15px}
+.hero-actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:35px}
+.secondary{
+ border:1px solid #ffffff99;color:white;background:#ffffff15;
+ padding:13px 25px;border-radius:30px;cursor:pointer
 }
+.secondary:hover{background:white;color:var(--green)}
+.hero-note{margin-top:65px;color:#f2d7cb;font-size:12px;letter-spacing:2px}
 
-.logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 30px;
-    color: var(--green);
-    font-weight: bold;
-    letter-spacing: 3px;
+@keyframes rise{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
 }
-
-.logo span {
-    color: var(--pink);
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-12px)}
 }
-
-.nav-links {
-    display: flex;
-    gap: 30px;
-    align-items: center;
+.benefits{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+ padding:30px 8%;background:#fff
 }
+.benefit{text-align:center;padding:15px}
+.benefit .emoji{font-size:28px}
+.benefit h3{color:var(--green);font:600 19px 'Playfair Display';margin:8px}
+.benefit p{font-size:12px;color:#888}
 
-.nav-links a {
-    text-decoration: none;
-    color: #333;
-    font-size: 14px;
-    font-weight: 500;
+.section{padding:95px 8%;text-align:center}
+.label{color:#c27e83;font-size:11px;letter-spacing:4px;font-weight:700}
+.section h2{font:700 clamp(35px,5vw,53px) 'Playfair Display';color:var(--green);margin:14px 0}
+.subtitle{color:#858078;font-size:14px;line-height:1.9;max-width:620px;margin:0 auto 42px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:27px;text-align:left}
+.card{
+ background:#fff;border-radius:17px;overflow:hidden;
+ box-shadow:0 8px 30px #1e3b2a0c;transition:.4s;position:relative
 }
-
-.nav-links a:hover {
-    color: #c77c85;
+.card:hover{transform:translateY(-10px);box-shadow:0 18px 45px #1e3b2a18}
+.image-wrap{height:280px;overflow:hidden;position:relative}
+.image-wrap img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.card:hover img{transform:scale(1.08)}
+.tag{
+ position:absolute;top:15px;left:15px;background:#fffdf0;
+ color:var(--green);font-size:10px;font-weight:700;
+ padding:8px 13px;border-radius:20px
 }
-
-.cart {
-    background: var(--green);
-    color: white;
-    padding: 10px 17px;
-    border-radius: 30px;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
+.card-info{padding:23px}
+.card-info small{color:#c27e83;font-size:10px;letter-spacing:2px;font-weight:700}
+.card-info h3{font:600 24px 'Playfair Display';margin:9px 0}
+.card-info p{font-size:12px;line-height:1.7;color:#858078;min-height:40px}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.price{font-size:21px;font-weight:700;color:var(--green)}
+.add{
+ border:0;background:var(--green);color:white;border-radius:25px;
+ padding:11px 18px;cursor:pointer;transition:.3s
 }
-
-.hero {
-    min-height: 620px;
-    display: flex;
-    align-items: center;
-    padding: 80px 9%;
-    background:
-    linear-gradient(90deg, #183c30ee, #183c30aa, #183c3040),
-    url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85');
-    background-position: center;
-    background-size: cover;
-    color: white;
+.add:hover{background:#d88c98}
+.filters{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:35px}
+.filter{
+ border:1px solid #d9d0c4;background:transparent;
+ padding:10px 22px;border-radius:25px;cursor:pointer
 }
+.filter.active,.filter:hover{background:var(--green);color:white}
 
-.hero-content {
-    max-width: 650px;
+.banner{
+ margin:15px 8% 80px;padding:65px 8%;border-radius:25px;
+ color:white;text-align:center;
+ background:linear-gradient(120deg,#244b3b,#54735b);
+ position:relative;overflow:hidden
 }
+.banner:before{content:"✿";position:absolute;left:5%;top:0;font-size:140px;color:#ffffff12}
+.banner h2{font:700 43px 'Playfair Display';margin:15px}
+.banner p{color:#e1e9e0;line-height:1.8;font-size:14px}
 
-.hero small {
-    color: #f4c6bd;
-    letter-spacing: 4px;
-    font-size: 13px;
-    font-weight: 600;
+.about{
+ display:grid;grid-template-columns:1fr 1fr;gap:55px;
+ align-items:center;background:#f0e9df;padding:90px 9%
 }
+.about img{width:100%;height:450px;object-fit:cover;border-radius:18px}
+.about h2{font:700 48px 'Playfair Display';color:var(--green);margin:15px 0}
+.about p{color:#756e65;line-height:2;font-size:14px}
+.about .primary{display:inline-block;margin-top:25px}
 
-.hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(45px, 7vw, 78px);
-    line-height: 1.15;
-    margin: 20px 0;
+.contact{background:var(--dark);color:white;padding:85px 8%;text-align:center}
+.contact h2{font:700 48px 'Playfair Display';margin:15px}
+.contact>p{color:#cddbd1;line-height:1.8}
+.contact-grid{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:40px 0}
+.contact-item{padding:25px;min-width:240px;background:#ffffff0c;border:1px solid #ffffff22;border-radius:15px}
+.contact-item h3{color:#f1b7b5;margin-bottom:12px}
+.contact-item a{color:#fff}
+.whatsapp{
+ display:inline-block;background:#dca0a3;color:#183b2d;
+ padding:15px 28px;border-radius:30px;font-weight:700
 }
-
-.hero h1 span {
-    color: #f4c6bd;
+footer{background:#10271e;color:#c6d2c8;text-align:center;padding:25px;font-size:12px}
+footer span{color:#e9a6a9}
+.cart-overlay{
+ display:none;position:fixed;inset:0;background:#0008;z-index:200;
+ justify-content:center;align-items:center;padding:15px
 }
+.cart-box{background:white;border-radius:18px;padding:28px;width:100%;max-width:440px;max-height:85vh;overflow:auto}
+.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.cart-head h2{font:700 28px 'Playfair Display';color:var(--green)}
+.close{border:0;background:none;font-size:25px;cursor:pointer}
+.cart-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee;font-size:13px}
+.cart-line button{border:0;background:none;color:#c27e83;cursor:pointer}
+.total{display:flex;justify-content:space-between;margin:22px 0;font-weight:700;color:var(--green)}
+.checkout{width:100%;padding:15px;border:0;background:var(--green);color:white;border-radius:30px;cursor:pointer;font-weight:700}
+.empty{text-align:center;color:#888;padding:20px}
 
-.hero p {
-    line-height: 1.9;
-    max-width: 540px;
-    color: #f3eae3;
+@media(max-width:850px){
+ .products{grid-template-columns:repeat(2,1fr)}
+ .about{grid-template-columns:1fr}
+ .about img{height:350px}
 }
-
-.btn {
-    display: inline-block;
-    background: #e9a6a9;
-    color: #183c30;
-    text-decoration: none;
-    padding: 15px 30px;
-    margin-top: 28px;
-    border-radius: 30px;
-    font-weight: 600;
-    transition: .3s;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-}
-
-.btn:hover {
-    background: white;
-    transform: translateY(-4px);
-}
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    padding: 35px 8%;
-    gap: 20px;
-    background: white;
-    text-align: center;
-}
-
-.feature {
-    padding: 15px;
-}
-
-.feature h3 {
-    color: var(--green);
-    margin: 8px;
-    font-size: 16px;
-}
-
-.feature p {
-    font-size: 12px;
-    color: #777;
-}
-
-.section {
-    padding: 85px 8%;
-    text-align: center;
-}
-
-.section-tag {
-    color: #c77c85;
-    letter-spacing: 3px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.section h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 5vw, 45px);
-    margin: 12px 0;
-    color: var(--green);
-}
-
-.section-desc {
-    color: #777;
-    margin: 0 auto 35px;
-    max-width: 650px;
-    line-height: 1.8;
-    font-size: 14px;
-}
-
-.filters {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 35px;
-}
-
-.filter-btn {
-    border: 1px solid #d8c9bb;
-    background: white;
-    padding: 10px 22px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-family: inherit;
-}
-
-.filter-btn.active,
-.filter-btn:hover {
-    background: var(--green);
-    color: white;
-    border-color: var(--green);
-}
-
-.products {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-    text-align: left;
-}
-
-.product-card {
-    background: white;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 8px 25px #0000000b;
-    transition: .3s;
-}
-
-.product-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 30px #00000015;
-}
-
-.product-card img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-}
-
-.product-info {
-    padding: 22px;
-}
-
-.product-info small {
-    color: #c77c85;
-    letter-spacing: 1px;
-    font-weight: 600;
-}
-
-.product-info h3 {
-    font-family: 'Playfair Display', serif;
-    margin: 8px 0;
-    font-size: 23px;
-}
-
-.product-info p {
-    font-size: 13px;
-    color: #777;
-    line-height: 1.6;
-}
-
-.product-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 18px;
-}
-
-.price {
-    color: var(--green);
-    font-weight: 700;
-    font-size: 20px;
-}
-
-.add-btn {
-    background: var(--green);
-    color: white;
-    border: none;
-    border-radius: 25px;
-    padding: 10px 17px;
-    cursor: pointer;
-    font-family: inherit;
-}
-
-.add-btn:hover {
-    background: #c77c85;
-}
-
-.about {
-    background: #f2e9df;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
-    align-items: center;
-    padding: 80px 9%;
-}
-
-.about img {
-    width: 100%;
-    height: 400px;
-    object-fit: cover;
-    border-radius: 15px;
-}
-
-.about h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 42px;
-    color: var(--green);
-    margin: 15px 0;
-}
-
-.about p {
-    color: #68605b;
-    line-height: 1.9;
-    font-size: 14px;
-}
-
-.contact {
-    background: var(--dark);
-    color: white;
-    padding: 80px 8%;
-    text-align: center;
-}
-
-.contact h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 42px;
-    margin: 15px;
-}
-
-.contact p {
-    color: #d5e0d9;
-    margin: 10px;
-    line-height: 1.8;
-}
-
-.contact a {
-    color: #f4c6bd;
-    text-decoration: none;
-}
-
-.contact-cards {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    flex-wrap: wrap;
-    margin-top: 35px;
-}
-
-.contact-card {
-    background: #ffffff12;
-    border: 1px solid #ffffff25;
-    padding: 25px;
-    min-width: 240px;
-    border-radius: 12px;
-}
-
-.contact-card h3 {
-    margin-bottom: 10px;
-    color: #f4c6bd;
-}
-
-footer {
-    background: #102b22;
-    color: #ddd;
-    text-align: center;
-    padding: 25px;
-    font-size: 12px;
-}
-
-footer span {
-    color: #f4c6bd;
-}
-
-@media(max-width: 850px) {
-    .products {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .about {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media(max-width: 600px) {
-    nav {
-        padding: 15px 5%;
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    .logo {
-        font-size: 23px;
-    }
-
-    .nav-links {
-        gap: 13px;
-        flex-wrap: wrap;
-    }
-
-    .nav-links a {
-        font-size: 11px;
-    }
-
-    .hero {
-        min-height: 550px;
-        padding: 50px 7%;
-    }
-
-    .features {
-        grid-template-columns: 1fr;
-    }
-
-    .products {
-        grid-template-columns: 1fr;
-    }
-
-    .section {
-        padding: 60px 6%;
-    }
-
-    .about {
-        padding: 55px 7%;
-    }
+@media(max-width:600px){
+ nav{padding:15px 5%;flex-wrap:wrap}
+ .menu{display:block}
+ .navlinks{display:none;width:100%;flex-direction:column;gap:18px;padding:15px}
+ .navlinks.open{display:flex}
+ .hero{min-height:590px;padding:55px 7%}
+ .benefits{grid-template-columns:1fr}
+ .products{grid-template-columns:1fr}
+ .section{padding:70px 6%}
+ .banner{margin:0 5% 60px;padding:50px 5%}
+ .banner h2{font-size:34px}
+ .about{padding:65px 7%}
+ .about h2{font-size:38px}
 }
 </style>
 </head>
@@ -441,283 +184,264 @@ footer span {
 <body>
 
 <nav>
-    <div class="logo">SARTHAK<span>.</span></div>
-
-    <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#shop">Shop</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-        <button class="cart" onclick="showCart()">
-            🛒 Cart (<span id="cart-count">0</span>)
-        </button>
-    </div>
+ <a href="#home" class="logo">SARTHAK<span>.</span></a>
+ <button class="menu" onclick="toggleMenu()">☰</button>
+ <div class="navlinks" id="navlinks">
+  <a href="#home" onclick="closeMenu()">HOME</a>
+  <a href="#flowers" onclick="closeMenu()">FLOWERS</a>
+  <a href="#books" onclick="closeMenu()">BOOKS</a>
+  <a href="#about" onclick="closeMenu()">OUR STORY</a>
+  <a href="#contact" onclick="closeMenu()">CONTACT</a>
+  <button class="cartbtn" onclick="openCart()">🛒 CART (<span id="count">0</span>)</button>
+ </div>
 </nav>
 
 <header class="hero" id="home">
-    <div class="hero-content">
-        <small>WELCOME TO SARTHAK BOUTIQUE</small>
-
-        <h1>
-            Flowers that Speak.<br>
-            <span>Books that Inspire.</span>
-        </h1>
-
-        <p>
-            Discover beautiful flowers and timeless books.
-            Make every moment special with our handpicked
-            collection of fresh blooms and wonderful stories.
-        </p>
-
-        <a href="#shop" class="btn">Explore Our Collection →</a>
-    </div>
+ <div class="hero-content">
+  <div class="eyebrow">✿ A LITTLE BEAUTY IN EVERY DAY ✿</div>
+  <h1>Where Flowers<br>Meet <span>Stories.</span></h1>
+  <p>
+   Welcome to SARTHAK — a beautiful world of fresh flowers,
+   thoughtful gifts and inspiring books. Find something
+   special to brighten your day and fill your heart.
+  </p>
+  <div class="hero-actions">
+   <a href="#flowers" class="primary">Explore Collection →</a>
+   <a href="#about" class="secondary">Discover Our Story</a>
+  </div>
+  <div class="hero-note">FLOWERS • BOOKS • HAPPINESS</div>
+ </div>
 </header>
 
-<section class="features">
-    <div class="feature">
-        <h3>🌹 Fresh Flowers</h3>
-        <p>Beautiful blooms for every occasion.</p>
-    </div>
-
-    <div class="feature">
-        <h3>📚 Amazing Books</h3>
-        <p>Stories and knowledge for everyone.</p>
-    </div>
-
-    <div class="feature">
-        <h3>🎁 Special Gifts</h3>
-        <p>Thoughtful gifts for your loved ones.</p>
-    </div>
+<section class="benefits">
+ <div class="benefit">
+  <div class="emoji">🌷</div>
+  <h3>Beautiful Blooms</h3>
+  <p>Flowers for every beautiful moment.</p>
+ </div>
+ <div class="benefit">
+  <div class="emoji">📖</div>
+  <h3>Stories to Love</h3>
+  <p>Books that inspire and stay with you.</p>
+ </div>
+ <div class="benefit">
+  <div class="emoji">🎁</div>
+  <h3>Thoughtful Gifts</h3>
+  <p>Make someone feel truly special.</p>
+ </div>
 </section>
 
-<section class="section" id="shop">
+<section class="section" id="flowers">
+ <div class="label">HANDPICKED WITH LOVE</div>
+ <h2>Flowers & Bouquets</h2>
+ <p class="subtitle">A little colour, a little fragrance and a whole lot of happiness. Choose your favourite blooms.</p>
 
-    <span class="section-tag">OUR COLLECTION</span>
-    <h2>Explore Our Store</h2>
+ <div class="products">
+  <article class="card">
+   <div class="image-wrap">
+    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85" alt="Pink flowers">
+    <span class="tag">BEST SELLER</span>
+   </div>
+   <div class="card-info">
+    <small>ROSE COLLECTION</small><h3>Pink Rose Bouquet</h3>
+    <p>Elegant pink blooms to express love and joy.</p>
+    <div class="price-row"><span class="price">₹799</span><button class="add" onclick="add('Pink Rose Bouquet',799)">Add +</button></div>
+   </div>
+  </article>
 
-    <p class="section-desc">
-        From beautiful bouquets to inspiring books,
-        find something special for yourself and your loved ones.
-    </p>
+  <article class="card">
+   <div class="image-wrap">
+    <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=900&q=85" alt="Colourful flowers">
+    <span class="tag">FRESH PICK</span>
+   </div>
+   <div class="card-info">
+    <small>GARDEN COLLECTION</small><h3>Colourful Garden</h3>
+    <p>A cheerful mix of beautiful seasonal flowers.</p>
+    <div class="price-row"><span class="price">₹999</span><button class="add" onclick="add('Colourful Garden',999)">Add +</button></div>
+   </div>
+  </article>
 
-    <div class="filters">
-        <button class="filter-btn active" onclick="filterProducts('all',this)">All Products</button>
-        <button class="filter-btn" onclick="filterProducts('flower',this)">🌹 Flowers</button>
-        <button class="filter-btn" onclick="filterProducts('book',this)">📚 Books</button>
-    </div>
+  <article class="card">
+   <div class="image-wrap">
+    <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=85" alt="Red roses">
+    <span class="tag">SPECIAL</span>
+   </div>
+   <div class="card-info">
+    <small>LOVE COLLECTION</small><h3>Red Rose Special</h3>
+    <p>Classic red roses for unforgettable occasions.</p>
+    <div class="price-row"><span class="price">₹1,199</span><button class="add" onclick="add('Red Rose Special',1199)">Add +</button></div>
+   </div>
+  </article>
+ </div>
+</section>
 
-    <div class="products">
+<div class="banner">
+ <div class="label" style="color:#f3c5bd">A GIFT FOR EVERY HEART</div>
+ <h2>Make Moments Bloom.</h2>
+ <p>Sometimes a flower says everything that words cannot.</p>
+</div>
 
-        <div class="product-card" data-category="flower">
-            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80" alt="Pink flower bouquet">
-            <div class="product-info">
-                <small>FLOWER COLLECTION</small>
-                <h3>Pink Rose Bouquet</h3>
-                <p>Beautiful pink roses to express love and happiness.</p>
-                <div class="product-bottom">
-                    <span class="price">₹799</span>
-                    <button class="add-btn" onclick="addToCart('Pink Rose Bouquet',799)">Add +</button>
-                </div>
-            </div>
-        </div>
+<section class="section" id="books" style="background:#f5efe6">
+ <div class="label">TURN A NEW PAGE</div>
+ <h2>Books & Stories</h2>
+ <p class="subtitle">Discover your next favourite read. From timeless stories to inspiring ideas.</p>
 
-        <div class="product-card" data-category="flower">
-            <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80" alt="Colorful flowers">
-            <div class="product-info">
-                <small>FLOWER COLLECTION</small>
-                <h3>Colorful Garden</h3>
-                <p>A colorful arrangement for memorable celebrations.</p>
-                <div class="product-bottom">
-                    <span class="price">₹999</span>
-                    <button class="add-btn" onclick="addToCart('Colorful Garden',999)">Add +</button>
-                </div>
-            </div>
-        </div>
+ <div class="products">
+  <article class="card">
+   <div class="image-wrap">
+    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=85" alt="Books collection">
+    <span class="tag">CLASSICS</span>
+   </div>
+   <div class="card-info">
+    <small>BOOK COLLECTION</small><h3>Classic Stories</h3>
+    <p>Beautiful stories that stay in your heart.</p>
+    <div class="price-row"><span class="price">₹399</span><button class="add" onclick="add('Classic Stories',399)">Add +</button></div>
+   </div>
+  </article>
 
-        <div class="product-card" data-category="flower">
-            <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=800&q=80" alt="Red roses">
-            <div class="product-info">
-                <small>FLOWER COLLECTION</small>
-                <h3>Red Rose Special</h3>
-                <p>Classic red roses for special moments.</p>
-                <div class="product-bottom">
-                    <span class="price">₹1,199</span>
-                    <button class="add-btn" onclick="addToCart('Red Rose Special',1199)">Add +</button>
-                </div>
-            </div>
-        </div>
+  <article class="card">
+   <div class="image-wrap">
+    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85" alt="Books on table">
+    <span class="tag">INSPIRATION</span>
+   </div>
+   <div class="card-info">
+    <small>KNOWLEDGE COLLECTION</small><h3>Knowledge Hub</h3>
+    <p>Read, learn and discover something new.</p>
+    <div class="price-row"><span class="price">₹499</span><button class="add" onclick="add('Knowledge Hub',499)">Add +</button></div>
+   </div>
+  </article>
 
-        <div class="product-card" data-category="book">
-            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80" alt="Books collection">
-            <div class="product-info">
-                <small>BOOK COLLECTION</small>
-                <h3>Classic Stories</h3>
-                <p>Explore beautiful stories and timeless classics.</p>
-                <div class="product-bottom">
-                    <span class="price">₹399</span>
-                    <button class="add-btn" onclick="addToCart('Classic Stories',399)">Add +</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="product-card" data-category="book">
-            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80" alt="Books on a table">
-            <div class="product-info">
-                <small>BOOK COLLECTION</small>
-                <h3>Knowledge Hub</h3>
-                <p>Discover books that inspire learning and growth.</p>
-                <div class="product-bottom">
-                    <span class="price">₹499</span>
-                    <button class="add-btn" onclick="addToCart('Knowledge Hub',499)">Add +</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="product-card" data-category="book">
-            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=800&q=80" alt="Open book">
-            <div class="product-info">
-                <small>BOOK COLLECTION</small>
-                <h3>Reading Time</h3>
-                <p>Find your next favorite book and enjoy reading.</p>
-                <div class="product-bottom">
-                    <span class="price">₹299</span>
-                    <button class="add-btn" onclick="addToCart('Reading Time',299)">Add +</button>
-                </div>
-            </div>
-        </div>
-
-    </div>
+  <article class="card">
+   <div class="image-wrap">
+    <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=85" alt="Open book">
+    <span class="tag">READERS CHOICE</span>
+   </div>
+   <div class="card-info">
+    <small>READING COLLECTION</small><h3>Reading Time</h3>
+    <p>Find a quiet moment and get lost in a book.</p>
+    <div class="price-row"><span class="price">₹299</span><button class="add" onclick="add('Reading Time',299)">Add +</button></div>
+   </div>
+  </article>
+ </div>
 </section>
 
 <section class="about" id="about">
-
-    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=80" alt="Beautiful boutique interior">
-
-    <div>
-        <span class="section-tag">OUR STORY</span>
-        <h2>Welcome to SARTHAK</h2>
-
-        <p>
-            SARTHAK is a special destination for people who
-            love flowers, books and beautiful moments.
-
-            We believe flowers bring happiness and books
-            bring knowledge. Our goal is to make your
-            everyday moments more meaningful.
-        </p>
-
-        <a href="#contact" class="btn">Contact Us</a>
-    </div>
-
+ <div>
+  <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85" alt="Beautiful boutique">
+ </div>
+ <div>
+  <div class="label">THE SARTHAK EXPERIENCE</div>
+  <h2>More Than A Shop, A Feeling.</h2>
+  <p>
+   At SARTHAK, we believe life is made of little beautiful things.
+   Flowers bring colour to our moments, while books bring depth
+   to our thoughts.
+   <br><br>
+   Our collection is thoughtfully presented for people who love
+   gifting, reading and making memories.
+  </p>
+  <a href="#contact" class="primary">Get In Touch →</a>
+ </div>
 </section>
 
 <section class="contact" id="contact">
+ <div class="label" style="color:#efb9b9">WE WOULD LOVE TO HEAR FROM YOU</div>
+ <h2>Let's Make Something Beautiful.</h2>
+ <p>For flower orders, book enquiries and special gifts, connect with us.</p>
 
-    <span class="section-tag">GET IN TOUCH</span>
+ <div class="contact-grid">
+  <div class="contact-item">
+   <h3>📞 CALL US</h3>
+   <a href="tel:9322348292">9322348292</a>
+  </div>
+  <div class="contact-item">
+   <h3>✉ EMAIL US</h3>
+   <a href="mailto:sarthakgore002@gmail.com">sarthakgore002@gmail.com</a>
+  </div>
+  <div class="contact-item">
+   <h3>💬 WHATSAPP</h3>
+   <a href="https://wa.me/919322348292" target="_blank">Chat With SARTHAK</a>
+  </div>
+ </div>
 
-    <h2>Let's Connect!</h2>
-
-    <p>
-        Looking for beautiful flowers or your next favorite book?
-        Contact SARTHAK today.
-    </p>
-
-    <div class="contact-cards">
-
-        <div class="contact-card">
-            <h3>📞 Phone</h3>
-            <p><a href="tel:9322348292">9322348292</a></p>
-        </div>
-
-        <div class="contact-card">
-            <h3>✉ Email</h3>
-            <p>
-                <a href="mailto:sarthakgore002@gmail.com">
-                    sarthakgore002@gmail.com
-                </a>
-            </p>
-        </div>
-
-        <div class="contact-card">
-            <h3>💬 WhatsApp</h3>
-            <p>
-                <a href="https://wa.me/919322348292" target="_blank">
-                    Chat With Us
-                </a>
-            </p>
-        </div>
-
-    </div>
-
-    <a class="btn" href="https://wa.me/919322348292?text=Hello%20SARTHAK%2C%20I%20want%20to%20know%20about%20your%20products." target="_blank">
-        Order on WhatsApp →
-    </a>
-
+ <a class="whatsapp" href="https://wa.me/919322348292?text=Hello%20SARTHAK%2C%20I%20am%20interested%20in%20your%20collection." target="_blank">Order / Enquire on WhatsApp →</a>
 </section>
 
 <footer>
-    <p>
-        © 2026 <span>SARTHAK</span> Flowers & Books Boutique.
-        All Rights Reserved.
-    </p>
-    <p>Made with ❤️ for Book & Flower Lovers</p>
+ <p>© 2026 <span>SARTHAK.</span> Flowers & Books Boutique. All Rights Reserved.</p>
+ <p style="margin-top:8px">Made with ♥ for people who love beautiful things.</p>
 </footer>
 
+<div class="cart-overlay" id="cartOverlay" onclick="outsideClose(event)">
+ <div class="cart-box">
+  <div class="cart-head">
+   <h2>Your Shopping Bag</h2>
+   <button class="close" onclick="closeCart()">×</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="total"><span>Total</span><span id="total">₹0</span></div>
+  <button class="checkout" onclick="checkout()">ORDER ON WHATSAPP</button>
+ </div>
+</div>
+
 <script>
+let cart=[];
 
-let cart = [];
-
-function addToCart(name, price) {
-    cart.push({name, price});
-
-    document.getElementById("cart-count").innerText = cart.length;
-
-    alert(name + " added to your cart!");
+function add(name,price){
+ let item=cart.find(x=>x.name===name);
+ if(item)item.qty++;
+ else cart.push({name,price,qty:1});
+ updateCart();
+ alert(name+" added to your shopping bag!");
 }
 
-function showCart() {
+function updateCart(){
+ let count=cart.reduce((sum,x)=>sum+x.qty,0);
+ document.getElementById("count").innerText=count;
+ let total=cart.reduce((sum,x)=>sum+x.price*x.qty,0);
+ document.getElementById("total").innerText="₹"+total;
 
-    if (cart.length === 0) {
-        alert("Your cart is empty!");
-        return;
-    }
+ let area=document.getElementById("cartItems");
+ if(cart.length===0){
+  area.innerHTML='<div class="empty">Your shopping bag is waiting for something beautiful. 🌸</div>';
+  return;
+ }
 
-    let message = "YOUR SARTHAK CART\n\n";
-    let total = 0;
-
-    cart.forEach((item, index) => {
-        message += (index + 1) + ". " + item.name +
-                   " - ₹" + item.price + "\n";
-        total += item.price;
-    });
-
-    message += "\nTotal: ₹" + total;
-
-    alert(message);
+ area.innerHTML=cart.map((x,i)=>`
+ <div class="cart-line">
+  <div>${x.name}<br><b>₹${x.price} × ${x.qty}</b></div>
+  <div>
+   <button onclick="changeQty(${i},-1)">−</button>
+   ${x.qty}
+   <button onclick="changeQty(${i},1)">+</button>
+   <button onclick="removeItem(${i})">Remove</button>
+  </div>
+ </div>`).join("");
 }
 
-function filterProducts(category, button) {
+function changeQty(i,n){
+ cart[i].qty+=n;
+ if(cart[i].qty<=0)cart.splice(i,1);
+ updateCart();
+}
+function removeItem(i){cart.splice(i,1);updateCart()}
+function openCart(){updateCart();document.getElementById("cartOverlay").style.display="flex"}
+function closeCart(){document.getElementById("cartOverlay").style.display="none"}
+function outsideClose(e){if(e.target.id==="cartOverlay")closeCart()}
 
-    const products = document.querySelectorAll(".product-card");
-
-    products.forEach(product => {
-
-        if (category === "all" ||
-            product.dataset.category === category) {
-            product.style.display = "block";
-        } else {
-            product.style.display = "none";
-        }
-
-    });
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.classList.remove("active");
-    });
-
-    button.classList.add("active");
+function checkout(){
+ if(cart.length===0){alert("Your cart is empty!");return}
+ let total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ let msg="Hello SARTHAK! I want to place an order:\n\n";
+ cart.forEach(x=>msg+=x.name+" x "+x.qty+" = Rs."+x.price*x.qty+"\n");
+ msg+="\nTotal: Rs."+total+"\nPlease confirm availability and delivery details.";
+ window.open("https://wa.me/919322348292?text="+encodeURIComponent(msg),"_blank");
 }
 
+function toggleMenu(){document.getElementById("navlinks").classList.toggle("open")}
+function closeMenu(){document.getElementById("navlinks").classList.remove("open")}
+
+updateCart();
 </script>
 
 </body>
