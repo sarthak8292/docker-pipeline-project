@@ -4,489 +4,435 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sarthak Gore | AWS Cloud & DevOps Engineer</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>SARTHAK | Flowers & Books Boutique</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-    --bg: #080d18;
-    --panel: #101a2b;
-    --text: #edf3ff;
-    --muted: #a1aec4;
-    --line: #24334a;
-    --cyan: #65e6df;
-    --blue: #78a9ff;
-    --gold: #ffd27a;
-}
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
 }
 
 body {
-    font-family: 'Manrope', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
+    font-family: 'Poppins', sans-serif;
+    background: #fffaf5;
+    color: #302a28;
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
+:root {
+    --green: #245b45;
+    --dark: #183c30;
+    --pink: #e9a6a9;
+    --cream: #fffaf5;
+    --gold: #c49a55;
 }
 
-.container {
-    width: min(1120px, 90%);
-    margin: auto;
-}
-
-/* NAVBAR */
-
-header {
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: white;
+    box-shadow: 0 3px 15px #00000010;
     position: sticky;
     top: 0;
-    z-index: 10;
-    background: rgba(8,13,24,.95);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid var(--line);
+    z-index: 100;
 }
 
-.nav {
-    height: 72px;
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--green);
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+.nav-links {
     display: flex;
+    gap: 30px;
     align-items: center;
-    justify-content: space-between;
 }
 
-.brand {
-    font-size: 22px;
-    font-weight: 800;
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
 }
 
-.brand span {
-    color: var(--cyan);
+.nav-links a:hover {
+    color: #c77c85;
 }
 
-.links {
-    display: flex;
-    gap: 23px;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.links a:hover {
-    color: var(--cyan);
-}
-
-.menu {
-    display: none;
-    background: none;
+.cart {
+    background: var(--green);
     color: white;
-    border: 1px solid var(--line);
-    padding: 8px;
-    border-radius: 8px;
+    padding: 10px 17px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
 }
-
-/* HERO SECTION */
 
 .hero {
-    padding: 95px 0;
-    background:
-    radial-gradient(ellipse at 85% 20%, #17445170, transparent 40%),
-    radial-gradient(ellipse at 5% 90%, #263d7060, transparent 40%);
-}
-
-.hero-grid {
-    display: grid;
-    grid-template-columns: 1.3fr .7fr;
-    gap: 45px;
-    align-items: center;
-}
-
-.eyebrow, .mono {
-    font: 12px 'DM Mono';
-    letter-spacing: 2px;
-    color: var(--cyan);
-}
-
-h1 {
-    font-size: clamp(43px, 7vw, 76px);
-    line-height: 1.08;
-    letter-spacing: -3px;
-    margin: 18px 0;
-}
-
-h1 span {
-    color: var(--cyan);
-}
-
-.lead {
-    font-size: 17px;
-    color: var(--muted);
-    max-width: 680px;
-}
-
-.actions {
+    min-height: 620px;
     display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 27px;
+    align-items: center;
+    padding: 80px 9%;
+    background:
+    linear-gradient(90deg, #183c30ee, #183c30aa, #183c3040),
+    url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85');
+    background-position: center;
+    background-size: cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero small {
+    color: #f4c6bd;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 7vw, 78px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #f4c6bd;
+}
+
+.hero p {
+    line-height: 1.9;
+    max-width: 540px;
+    color: #f3eae3;
 }
 
 .btn {
     display: inline-block;
-    padding: 12px 18px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 800;
-    transition: .2s;
-}
-
-.btn.primary {
-    background: var(--cyan);
-    color: #07131b;
-    border-color: var(--cyan);
+    background: #e9a6a9;
+    color: #183c30;
+    text-decoration: none;
+    padding: 15px 30px;
+    margin-top: 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
 }
 
 .btn:hover {
-    transform: translateY(-3px);
-    border-color: var(--cyan);
+    background: white;
+    transform: translateY(-4px);
 }
 
-/* PROFILE CARD */
-
-.profile {
-    padding: 27px;
-    background: linear-gradient(145deg,#14253a,#0d1727);
-    border: 1px solid #2b4561;
-    border-radius: 20px;
-    box-shadow: 0 20px 70px #0006;
-}
-
-.avatar {
-    width: 75px;
-    height: 75px;
-    border-radius: 20px;
-    background: linear-gradient(135deg,var(--cyan),var(--blue));
+.features {
     display: grid;
-    place-items: center;
-    color: #07131b;
-    font-size: 27px;
-    font-weight: 900;
-    margin-bottom: 18px;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 35px 8%;
+    gap: 20px;
+    background: white;
+    text-align: center;
 }
 
-.profile h3 {
-    font-size: 22px;
+.feature {
+    padding: 15px;
 }
 
-.profile p {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 5px;
+.feature h3 {
+    color: var(--green);
+    margin: 8px;
+    font-size: 16px;
 }
 
-.metrics {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 12px;
-    margin-top: 35px;
+.feature p {
+    font-size: 12px;
+    color: #777;
 }
 
-.metric {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px;
+.section {
+    padding: 85px 8%;
+    text-align: center;
 }
 
-.metric strong {
-    display: block;
-    color: var(--cyan);
-    font-size: 20px;
+.section-tag {
+    color: #c77c85;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 600;
 }
 
-.metric span {
-    font-size: 11px;
-    color: var(--muted);
+.section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 45px);
+    margin: 12px 0;
+    color: var(--green);
 }
 
-/* COMMON SECTIONS */
-
-section {
-    padding: 78px 0;
-    border-top: 1px solid #24334a80;
-}
-
-.head {
-    margin-bottom: 30px;
-}
-
-.head h2 {
-    font-size: clamp(28px,4vw,40px);
-    margin-top: 7px;
-}
-
-.head p, .muted {
-    color: var(--muted);
-}
-
-/* ABOUT */
-
-.about {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-}
-
-.about p {
-    color: var(--muted);
-    margin-bottom: 14px;
-}
-
-.infos {
-    display: grid;
-    gap: 10px;
-}
-
-.info {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px;
-}
-
-.info small {
-    display: block;
-    color: var(--muted);
-    font: 10px 'DM Mono';
-    letter-spacing: 1px;
-}
-
-.info strong {
+.section-desc {
+    color: #777;
+    margin: 0 auto 35px;
+    max-width: 650px;
+    line-height: 1.8;
     font-size: 14px;
-    overflow-wrap: anywhere;
 }
 
-/* SKILLS */
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
 
-.skills, .projects, .education {
+.filter-btn {
+    border: 1px solid #d8c9bb;
+    background: white;
+    padding: 10px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+.products {
     display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    text-align: left;
 }
 
-.skillbox {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px;
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #0000000b;
+    transition: .3s;
 }
 
-.skillbox h3 {
-    color: var(--cyan);
-    font-size: 15px;
-    margin-bottom: 13px;
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px #00000015;
 }
 
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
 }
 
-.tag {
-    font-size: 11px;
-    background: #142238;
-    border: 1px solid #30425d;
-    padding: 5px 9px;
-    border-radius: 7px;
-    color: #dce8fa;
-}
-
-/* EXPERIENCE */
-
-.timeline {
-    border-left: 1px solid #36516e;
-    margin-left: 8px;
-    padding-left: 24px;
-}
-
-.experience {
-    position: relative;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 14px;
+.product-info {
     padding: 22px;
 }
 
-.experience:before {
-    content: "";
-    position: absolute;
-    left: -31px;
-    top: 25px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--cyan);
-    box-shadow: 0 0 0 5px #65e6df20;
+.product-info small {
+    color: #c77c85;
+    letter-spacing: 1px;
+    font-weight: 600;
 }
 
-.exphead {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
+.product-info h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 8px 0;
+    font-size: 23px;
 }
 
-.exphead h3 {
-    font-size: 20px;
-}
-
-.date {
-    font: 11px 'DM Mono';
-    color: var(--cyan);
-}
-
-.experience h4 {
-    color: var(--muted);
+.product-info p {
     font-size: 13px;
-    margin: 4px 0 12px;
+    color: #777;
+    line-height: 1.6;
 }
 
-ul {
-    padding-left: 18px;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-li {
-    margin: 7px 0;
-}
-
-/* PROJECTS */
-
-.project {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    min-height: 270px;
-}
-
-.project h3 {
-    font-size: 18px;
-    margin: 15px 0 9px;
-}
-
-.project p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 18px;
-}
-
-.project .tags {
-    margin-top: auto;
-}
-
-/* CERTIFICATION */
-
-.cert {
-    border: 1px solid #5b5135;
-    background: linear-gradient(135deg,#211e18,#121a29);
-    border-radius: 14px;
-    padding: 22px;
-}
-
-.cert h3 {
-    color: var(--gold);
-    margin: 10px 0;
-}
-
-.cert p {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-/* CONTACT */
-
-.contactbox {
-    padding: 30px;
-    border: 1px solid #2c5360;
-    background: linear-gradient(135deg,#102a35,#101a2b);
-    border-radius: 18px;
+.product-bottom {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
+    margin-top: 18px;
 }
 
-.contactbox p {
-    color: var(--muted);
+.price {
+    color: var(--green);
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.add-btn {
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 17px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.add-btn:hover {
+    background: #c77c85;
+}
+
+.about {
+    background: #f2e9df;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    padding: 80px 9%;
+}
+
+.about img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: var(--green);
+    margin: 15px 0;
+}
+
+.about p {
+    color: #68605b;
+    line-height: 1.9;
     font-size: 14px;
-    margin-top: 7px;
+}
+
+.contact {
+    background: var(--dark);
+    color: white;
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin: 15px;
+}
+
+.contact p {
+    color: #d5e0d9;
+    margin: 10px;
+    line-height: 1.8;
+}
+
+.contact a {
+    color: #f4c6bd;
+    text-decoration: none;
+}
+
+.contact-cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.contact-card {
+    background: #ffffff12;
+    border: 1px solid #ffffff25;
+    padding: 25px;
+    min-width: 240px;
+    border-radius: 12px;
+}
+
+.contact-card h3 {
+    margin-bottom: 10px;
+    color: #f4c6bd;
 }
 
 footer {
-    padding: 23px 0;
-    color: var(--muted);
+    background: #102b22;
+    color: #ddd;
+    text-align: center;
+    padding: 25px;
     font-size: 12px;
-    border-top: 1px solid var(--line);
 }
 
-footer .container {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
+footer span {
+    color: #f4c6bd;
 }
 
-/* MOBILE RESPONSIVE */
+@media(max-width: 850px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
 
-@media(max-width:760px) {
-    .hero-grid, .about, .skills, .projects, .education {
+    .about {
         grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    nav {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .nav-links {
+        gap: 13px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 11px;
     }
 
     .hero {
-        padding: 65px 0;
+        min-height: 550px;
+        padding: 50px 7%;
     }
 
-    .links {
-        display: none;
-        position: absolute;
-        top: 72px;
-        left: 0;
-        right: 0;
-        background: #0b1422;
-        padding: 20px;
-        flex-direction: column;
-    }
-
-    .links.open {
-        display: flex;
-    }
-
-    .menu {
-        display: block;
-    }
-
-    .metrics {
-        grid-template-columns: repeat(3,1fr);
-    }
-}
-
-@media(max-width:420px) {
-    .metrics {
+    .features {
         grid-template-columns: 1fr;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 60px 6%;
+    }
+
+    .about {
+        padding: 55px 7%;
     }
 }
 </style>
@@ -494,453 +440,284 @@ footer .container {
 
 <body>
 
-<!-- NAVIGATION -->
+<nav>
+    <div class="logo">SARTHAK<span>.</span></div>
 
-<header>
-<div class="container nav">
-
-<a class="brand" href="#home">SARTHAK<span>.</span></a>
-
-<button class="menu" id="menu">☰</button>
-
-<nav class="links" id="links">
-<a href="#about">About</a>
-<a href="#skills">Skills</a>
-<a href="#experience">Experience</a>
-<a href="#projects">Projects</a>
-<a href="#education">Education</a>
-<a href="#contact">Contact</a>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button class="cart" onclick="showCart()">
+            🛒 Cart (<span id="cart-count">0</span>)
+        </button>
+    </div>
 </nav>
 
-</div>
+<header class="hero" id="home">
+    <div class="hero-content">
+        <small>WELCOME TO SARTHAK BOUTIQUE</small>
+
+        <h1>
+            Flowers that Speak.<br>
+            <span>Books that Inspire.</span>
+        </h1>
+
+        <p>
+            Discover beautiful flowers and timeless books.
+            Make every moment special with our handpicked
+            collection of fresh blooms and wonderful stories.
+        </p>
+
+        <a href="#shop" class="btn">Explore Our Collection →</a>
+    </div>
 </header>
 
-<main>
+<section class="features">
+    <div class="feature">
+        <h3>🌹 Fresh Flowers</h3>
+        <p>Beautiful blooms for every occasion.</p>
+    </div>
 
-<!-- HERO -->
+    <div class="feature">
+        <h3>📚 Amazing Books</h3>
+        <p>Stories and knowledge for everyone.</p>
+    </div>
 
-<section class="hero" id="home">
-<div class="container hero-grid">
-
-<div>
-
-<div class="eyebrow">AWS CLOUD • DEVOPS • AUTOMATION</div>
-
-<h1>
-Hi, I'm Sarthak
-<br>
-<span>Gore.</span>
-</h1>
-
-<p class="lead">
-AWS Cloud / DevOps Engineer focused on cloud infrastructure,
-CI/CD automation, containerized deployments and infrastructure monitoring.
-</p>
-
-<div class="actions">
-
-<a class="btn primary" href="#projects">
-Explore My Projects ↗
-</a>
-
-<a class="btn" href="mailto:sarthakgore002@gmail.com">
-Contact Me
-</a>
-
-<a class="btn" href="https://github.com/sarthak8292" target="_blank">
-GitHub ↗
-</a>
-
-</div>
-
-<div class="metrics">
-<div class="metric">
-<strong>AWS</strong>
-<span>Cloud services</span>
-</div>
-
-<div class="metric">
-<strong>CI/CD</strong>
-<span>Build & deploy</span>
-</div>
-
-<div class="metric">
-<strong>Monitoring</strong>
-<span>Metrics & dashboards</span>
-</div>
-</div>
-
-</div>
-
-<aside class="profile">
-
-<div class="avatar">SG</div>
-
-<div class="mono">PROFILE</div>
-
-<h3>Sarthak Gore</h3>
-
-<p>AWS Cloud / DevOps Engineer</p>
-<p>📍 Pune, Maharashtra</p>
-<p>✉ sarthakgore002@gmail.com</p>
-<p>☎ 9322348292</p>
-
-</aside>
-
-</div>
+    <div class="feature">
+        <h3>🎁 Special Gifts</h3>
+        <p>Thoughtful gifts for your loved ones.</p>
+    </div>
 </section>
 
-<!-- ABOUT -->
+<section class="section" id="shop">
 
-<section id="about">
-<div class="container">
+    <span class="section-tag">OUR COLLECTION</span>
+    <h2>Explore Our Store</h2>
 
-<div class="head">
-<div class="eyebrow">01 / ABOUT ME</div>
-<h2>Building, automating & monitoring cloud systems.</h2>
-</div>
+    <p class="section-desc">
+        From beautiful bouquets to inspiring books,
+        find something special for yourself and your loved ones.
+    </p>
 
-<div class="about">
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all',this)">All Products</button>
+        <button class="filter-btn" onclick="filterProducts('flower',this)">🌹 Flowers</button>
+        <button class="filter-btn" onclick="filterProducts('book',this)">📚 Books</button>
+    </div>
 
-<div>
-<p>
-I am an AWS Cloud / DevOps Engineer with professional experience
-at Hefshine Software since October 2025. I work with AWS cloud services,
-Linux, CI/CD workflows, containerization, deployment and infrastructure monitoring.
-</p>
+    <div class="products">
 
-<p>
-My hands-on toolkit includes Jenkins, Docker, Git/GitHub,
-SonarQube, Amazon ECR, Prometheus, Node Exporter, Grafana
-and Terraform fundamentals. I enjoy learning practical cloud technologies
-and improving deployment and operational workflows.
-</p>
-</div>
+        <div class="product-card" data-category="flower">
+            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80" alt="Pink flower bouquet">
+            <div class="product-info">
+                <small>FLOWER COLLECTION</small>
+                <h3>Pink Rose Bouquet</h3>
+                <p>Beautiful pink roses to express love and happiness.</p>
+                <div class="product-bottom">
+                    <span class="price">₹799</span>
+                    <button class="add-btn" onclick="addToCart('Pink Rose Bouquet',799)">Add +</button>
+                </div>
+            </div>
+        </div>
 
-<div class="infos">
+        <div class="product-card" data-category="flower">
+            <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80" alt="Colorful flowers">
+            <div class="product-info">
+                <small>FLOWER COLLECTION</small>
+                <h3>Colorful Garden</h3>
+                <p>A colorful arrangement for memorable celebrations.</p>
+                <div class="product-bottom">
+                    <span class="price">₹999</span>
+                    <button class="add-btn" onclick="addToCart('Colorful Garden',999)">Add +</button>
+                </div>
+            </div>
+        </div>
 
-<div class="info">
-<small>CURRENT ROLE</small>
-<strong>DevOps Engineer / AWS Cloud Engineer</strong>
-</div>
+        <div class="product-card" data-category="flower">
+            <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=800&q=80" alt="Red roses">
+            <div class="product-info">
+                <small>FLOWER COLLECTION</small>
+                <h3>Red Rose Special</h3>
+                <p>Classic red roses for special moments.</p>
+                <div class="product-bottom">
+                    <span class="price">₹1,199</span>
+                    <button class="add-btn" onclick="addToCart('Red Rose Special',1199)">Add +</button>
+                </div>
+            </div>
+        </div>
 
-<div class="info">
-<small>LOCATION</small>
-<strong>Pune, Maharashtra, India</strong>
-</div>
+        <div class="product-card" data-category="book">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80" alt="Books collection">
+            <div class="product-info">
+                <small>BOOK COLLECTION</small>
+                <h3>Classic Stories</h3>
+                <p>Explore beautiful stories and timeless classics.</p>
+                <div class="product-bottom">
+                    <span class="price">₹399</span>
+                    <button class="add-btn" onclick="addToCart('Classic Stories',399)">Add +</button>
+                </div>
+            </div>
+        </div>
 
-<div class="info">
-<small>EDUCATION</small>
-<strong>B.Sc. Computer Science</strong>
-</div>
+        <div class="product-card" data-category="book">
+            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80" alt="Books on a table">
+            <div class="product-info">
+                <small>BOOK COLLECTION</small>
+                <h3>Knowledge Hub</h3>
+                <p>Discover books that inspire learning and growth.</p>
+                <div class="product-bottom">
+                    <span class="price">₹499</span>
+                    <button class="add-btn" onclick="addToCart('Knowledge Hub',499)">Add +</button>
+                </div>
+            </div>
+        </div>
 
-<div class="info">
-<small>FOCUS</small>
-<strong>Cloud • CI/CD • Containers • Monitoring</strong>
-</div>
+        <div class="product-card" data-category="book">
+            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=800&q=80" alt="Open book">
+            <div class="product-info">
+                <small>BOOK COLLECTION</small>
+                <h3>Reading Time</h3>
+                <p>Find your next favorite book and enjoy reading.</p>
+                <div class="product-bottom">
+                    <span class="price">₹299</span>
+                    <button class="add-btn" onclick="addToCart('Reading Time',299)">Add +</button>
+                </div>
+            </div>
+        </div>
 
-</div>
-</div>
-</div>
+    </div>
 </section>
 
-<!-- SKILLS -->
+<section class="about" id="about">
 
-<section id="skills">
-<div class="container">
+    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=80" alt="Beautiful boutique interior">
 
-<div class="head">
-<div class="eyebrow">02 / TECHNICAL TOOLKIT</div>
-<h2>Skills & Technologies</h2>
-<p>Technologies listed in my resume.</p>
-</div>
+    <div>
+        <span class="section-tag">OUR STORY</span>
+        <h2>Welcome to SARTHAK</h2>
 
-<div class="skills">
+        <p>
+            SARTHAK is a special destination for people who
+            love flowers, books and beautiful moments.
 
-<div class="skillbox">
-<h3>☁ AWS & Cloud</h3>
-<div class="tags">
-<span class="tag">EC2</span>
-<span class="tag">S3</span>
-<span class="tag">VPC</span>
-<span class="tag">IAM</span>
-<span class="tag">Lambda</span>
-<span class="tag">CloudWatch</span>
-<span class="tag">RDS</span>
-<span class="tag">DynamoDB</span>
-<span class="tag">ECR</span>
-<span class="tag">ECS</span>
-<span class="tag">EBS</span>
-<span class="tag">EFS</span>
-<span class="tag">ELB</span>
-<span class="tag">Auto Scaling</span>
-<span class="tag">CloudFormation</span>
-<span class="tag">CloudTrail</span>
-<span class="tag">EventBridge</span>
-<span class="tag">Route 53</span>
-<span class="tag">SNS</span>
-<span class="tag">SQS</span>
-<span class="tag">Elastic Beanstalk</span>
-<span class="tag">AWS CLI</span>
-</div>
-</div>
+            We believe flowers bring happiness and books
+            bring knowledge. Our goal is to make your
+            everyday moments more meaningful.
+        </p>
 
-<div class="skillbox">
-<h3>♧ DevOps & CI/CD</h3>
-<div class="tags">
-<span class="tag">Jenkins</span>
-<span class="tag">Docker</span>
-<span class="tag">Git</span>
-<span class="tag">GitHub</span>
-<span class="tag">SonarQube</span>
-<span class="tag">Amazon ECR</span>
-<span class="tag">Terraform Fundamentals</span>
-<span class="tag">Nginx</span>
-</div>
-</div>
+        <a href="#contact" class="btn">Contact Us</a>
+    </div>
 
-<div class="skillbox">
-<h3>◉ Monitoring & Operations</h3>
-<div class="tags">
-<span class="tag">Prometheus</span>
-<span class="tag">Node Exporter</span>
-<span class="tag">Grafana</span>
-<span class="tag">Linux</span>
-<span class="tag">CloudWatch</span>
-</div>
-</div>
-
-<div class="skillbox">
-<h3>⌘ Programming & Web</h3>
-<div class="tags">
-<span class="tag">Python</span>
-<span class="tag">HTML</span>
-<span class="tag">CSS</span>
-<span class="tag">JavaScript</span>
-<span class="tag">Flask</span>
-</div>
-</div>
-
-</div>
-</div>
 </section>
 
-<!-- EXPERIENCE -->
+<section class="contact" id="contact">
 
-<section id="experience">
-<div class="container">
+    <span class="section-tag">GET IN TOUCH</span>
 
-<div class="head">
-<div class="eyebrow">03 / EXPERIENCE</div>
-<h2>Professional Experience</h2>
-</div>
+    <h2>Let's Connect!</h2>
 
-<div class="timeline">
+    <p>
+        Looking for beautiful flowers or your next favorite book?
+        Contact SARTHAK today.
+    </p>
 
-<article class="experience">
+    <div class="contact-cards">
 
-<div class="exphead">
-<h3>Hefshine Software</h3>
-<span class="date">OCT 2025 — PRESENT</span>
-</div>
+        <div class="contact-card">
+            <h3>📞 Phone</h3>
+            <p><a href="tel:9322348292">9322348292</a></p>
+        </div>
 
-<h4>DevOps Engineer / AWS Cloud Engineer · Pune, Maharashtra</h4>
+        <div class="contact-card">
+            <h3>✉ Email</h3>
+            <p>
+                <a href="mailto:sarthakgore002@gmail.com">
+                    sarthakgore002@gmail.com
+                </a>
+            </p>
+        </div>
 
-<ul>
-<li>Worked with AWS EC2, S3, VPC, IAM, Lambda, CloudWatch, RDS and DynamoDB.</li>
+        <div class="contact-card">
+            <h3>💬 WhatsApp</h3>
+            <p>
+                <a href="https://wa.me/919322348292" target="_blank">
+                    Chat With Us
+                </a>
+            </p>
+        </div>
 
-<li>Worked on CI/CD workflows using GitHub, Jenkins Pipeline, Docker, SonarQube and Amazon ECR.</li>
+    </div>
 
-<li>Built Docker images, pushed versioned images to Amazon ECR and practiced deploying containers on EC2 using Nginx.</li>
+    <a class="btn" href="https://wa.me/919322348292?text=Hello%20SARTHAK%2C%20I%20want%20to%20know%20about%20your%20products." target="_blank">
+        Order on WhatsApp →
+    </a>
 
-<li>Integrated SonarQube into Jenkins workflows for code quality analysis.</li>
-
-<li>Practiced monitoring using Prometheus, Node Exporter and Grafana to visualize CPU, memory, disk and network metrics.</li>
-
-<li>Performed Linux server tasks, AWS CLI operations, cloud configuration and troubleshooting exercises.</li>
-
-<li>Practiced Terraform fundamentals and explored automated AWS infrastructure provisioning.</li>
-</ul>
-
-</article>
-</div>
-</div>
 </section>
-
-<!-- PROJECTS -->
-
-<section id="projects">
-<div class="container">
-
-<div class="head">
-<div class="eyebrow">04 / SELECTED WORK</div>
-<h2>Projects I've Worked On</h2>
-<p>Practical work in CI/CD, container deployment and cloud monitoring.</p>
-</div>
-
-<div class="projects">
-
-<article class="project">
-
-<div class="mono">PROJECT 01 · CI/CD</div>
-
-<h3>AWS DevOps CI/CD Pipeline & Containerized Website Deployment</h3>
-
-<p>
-Integrated GitHub with Jenkins Pipeline for source checkout and build execution.
-Added SonarQube code quality analysis, used Jenkins build numbers for Docker
-image versioning, pushed images to Amazon ECR and practiced deployment
-on EC2 using Nginx.
-</p>
-
-<div class="tags">
-<span class="tag">AWS EC2</span>
-<span class="tag">Jenkins</span>
-<span class="tag">GitHub</span>
-<span class="tag">SonarQube</span>
-<span class="tag">Docker</span>
-<span class="tag">ECR</span>
-<span class="tag">Nginx</span>
-</div>
-
-</article>
-
-<article class="project">
-
-<div class="mono">PROJECT 02 · MONITORING</div>
-
-<h3>AWS EC2 Monitoring with Prometheus & Grafana</h3>
-
-<p>
-Configured Node Exporter to expose EC2 host metrics and Prometheus
-to collect monitoring data. Created Grafana dashboards for CPU,
-memory, disk and network utilization, and performed CPU stress testing
-to observe resource changes.
-</p>
-
-<div class="tags">
-<span class="tag">AWS EC2</span>
-<span class="tag">Linux</span>
-<span class="tag">Prometheus</span>
-<span class="tag">Node Exporter</span>
-<span class="tag">Grafana</span>
-</div>
-
-</article>
-
-</div>
-</div>
-</section>
-
-<!-- EDUCATION & CERTIFICATION -->
-
-<section id="education">
-<div class="container">
-
-<div class="head">
-<div class="eyebrow">05 / EDUCATION & CERTIFICATION</div>
-<h2>Learning Foundation</h2>
-</div>
-
-<div class="education">
-
-<article class="skillbox">
-
-<div class="mono">EDUCATION</div>
-
-<h3 style="margin:10px 0">
-Bachelor of Science — Computer Science
-</h3>
-
-<p class="muted">Dayanand Science College · Latur, Maharashtra</p>
-<p class="muted">July 2023 – June 2026</p>
-
-<div class="tags" style="margin-top:12px">
-<span class="tag">72.39%</span>
-<span class="tag">CGPA 8.49</span>
-</div>
-
-</article>
-
-<article class="cert">
-
-<div class="mono" style="color:var(--gold)">CERTIFICATION</div>
-
-<h3>New Relic Verified Foundation (NVF)</h3>
-
-<p>Issued by New Relic · October 2026</p>
-<p>Credential ID: 198792967</p>
-
-<p>
-<a style="color:var(--gold)" href="https://credentials.newrelic.com" target="_blank">
-Credential Portal ↗
-</a>
-</p>
-
-</article>
-
-</div>
-</div>
-</section>
-
-<!-- CONTACT -->
-
-<section id="contact">
-<div class="container">
-
-<div class="contactbox">
-
-<div>
-<div class="eyebrow">06 / LET'S CONNECT</div>
-<h2 style="font-size:32px;margin-top:7px">Have an opportunity?</h2>
-<p>Feel free to contact me about AWS Cloud and DevOps opportunities.</p>
-</div>
-
-<div class="actions" style="margin:0">
-
-<a class="btn primary" href="mailto:sarthakgore002@gmail.com">
-✉ Email Me
-</a>
-
-<a class="btn" href="tel:+919322348292">
-☎ Call
-</a>
-
-<a class="btn" href="https://www.linkedin.com/in/sarthak-gore-a82934436/" target="_blank">
-LinkedIn ↗
-</a>
-
-<a class="btn" href="https://github.com/sarthak8292" target="_blank">
-GitHub ↗
-</a>
-
-</div>
-</div>
-</div>
-</section>
-
-</main>
 
 <footer>
-<div class="container">
-<span>© 2026 Sarthak Gore. All rights reserved.</span>
-<span>Cloud • DevOps • Continuous Learning</span>
-</div>
+    <p>
+        © 2026 <span>SARTHAK</span> Flowers & Books Boutique.
+        All Rights Reserved.
+    </p>
+    <p>Made with ❤️ for Book & Flower Lovers</p>
 </footer>
 
 <script>
-const menu = document.getElementById('menu');
-const links = document.getElementById('links');
 
-menu.addEventListener('click', () => {
-    links.classList.toggle('open');
-});
+let cart = [];
 
-links.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-        links.classList.remove('open');
+function addToCart(name, price) {
+    cart.push({name, price});
+
+    document.getElementById("cart-count").innerText = cart.length;
+
+    alert(name + " added to your cart!");
+}
+
+function showCart() {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    let message = "YOUR SARTHAK CART\n\n";
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        message += (index + 1) + ". " + item.name +
+                   " - ₹" + item.price + "\n";
+        total += item.price;
     });
-});
+
+    message += "\nTotal: ₹" + total;
+
+    alert(message);
+}
+
+function filterProducts(category, button) {
+
+    const products = document.querySelectorAll(".product-card");
+
+    products.forEach(product => {
+
+        if (category === "all" ||
+            product.dataset.category === category) {
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
+
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
+
 </script>
 
 </body>
